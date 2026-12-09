@@ -1,0 +1,272 @@
+/* ============ 0. ПЕРЕМЕННЫЕ И СБРОС ============ */
+:root {
+  --color-main: #2b6cb0;
+  --color-main-dark: #2c5282;
+  --color-accent: #ffd700;
+  --color-dark: #1a202c;
+  --color-text: #2d3748;
+  --color-bg: #f7fafc;
+  --color-card: #ffffff;
+  --color-border: #cbd5e0;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Тёмная тема — включается автоматически по настройкам системы */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e2e8f0;
+    --color-bg: #1a202c;
+    --color-card: #2d3748;
+    --color-border: #4a5568;
+    --color-dark: #0f1117;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============ 1. ШАПКА И НАВИГАЦИЯ ============ */
+header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px 60px;
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin: 24px 0 8px;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+nav a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--color-accent);
+}
+
+/* ============ 2. ОСНОВНОЙ КОНТЕНТ ============ */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  margin: 56px 0;
+}
+
+section h2 {
+  color: var(--color-text);
+  border-bottom: 3px solid var(--color-main);
+  padding-bottom: 8px;
+  display: inline-block;
+  margin-top: 0;
+}
+
+/* Блок «Обо мне» */
+#about {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+#about .about-text {
+  flex: 1;
+}
+
+#about .avatar,
+#about img {
+  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+#about h2 {
+  display: block;
+  border: none;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+/* ============ 3. НАВЫКИ ============ */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills-list li {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ============ 4. КАРТОЧКИ ПРОЕКТОВ ============ */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+#projects h2 {
+  grid-column: 1 / -1;
+}
+
+article {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+article a {
+  color: var(--color-main);
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+article a:hover {
+  text-decoration: underline;
+}
+
+/* ============ 5. ФОРМА ============ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--color-card);
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 480px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input, textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-main);
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.25);
+}
+
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+  border-color: #e53e3e;
+}
+
+button {
+  background: var(--color-main);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+button:hover {
+  background: var(--color-main-dark);
+}
+
+/* ============ 6. ПОДВАЛ ============ */
+footer {
+  background: var(--color-dark);
+  color: #a0aec0;
+  text-align: center;
+  padding: 24px;
+  margin-top: 60px;
+}
+
+/* ============ 7. АДАПТИВНОСТЬ ============ */
+@media (max-width: 600px) {
+  header {
+    padding: 32px 16px 44px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 0.9rem;
+  }
+  #about {
+    flex-direction: column;
+    text-align: center;
+  }
+  section {
+    margin: 40px 0;
+  }
+}
