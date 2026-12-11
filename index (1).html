@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тимур — веб-разработчик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Пропуск навигации для скринридера и клавиатуры -->
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
+
+  <!-- Панель доступности -->
+  <div class="a11y-bar" role="region" aria-label="Настройки доступности">
+    <button id="vi-toggle" type="button" aria-pressed="false"
+      title="Крупный шрифт и повышенный контраст">Режим для слабовидящих</button>
+    <button id="sr-toggle" type="button" aria-pressed="false"
+      title="Наведите курсор на текст, чтобы он был прочитан вслух">Скринридер: выкл</button>
+    <button id="sr-read-page" type="button">Прочитать страницу</button>
+  </div>
+  <div id="a11y-live" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- HEADER SECTION -->
+  <header>
+    <h1>Тимур</h1>
+    <p>Начинающий веб-разработчик</p>
+
+    <!-- NAV SECTION -->
+    <nav aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <!-- END NAV SECTION -->
+  </header>
+  <!-- END HEADER SECTION -->
+
+  <!-- MAIN SECTION -->
+  <main id="main">
+
+    <section id="about" aria-labelledby="about-title">
+      <img src="C:\Users\1\Desktop\newsite\portfolio\avatar\avatar.jpg" alt="Тимур" class="avatar">
+      <div class="about-text">
+        <h2 id="about-title">Обо мне</h2>
+        <p>Привет! Я изучаю веб-разработку и создаю сайты на HTML и CSS.
+           Это мой первый проект, сделанный с нуля. Стремлюсь писать чистый код
+           и делать удобные, адаптивные интерфейсы.</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Навыки</h2>
+      <ul class="skills-list">
+        <li>HTML5 — семантическая вёрстка</li>
+        <li>CSS3 — flexbox, grid, адаптивность</li>
+        <li>Основы JavaScript</li>
+        <li>Git и публикация сайтов</li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Мои проекты</h2>
+
+      <article aria-labelledby="project-coffee">
+        <h3 id="project-coffee">&#9749; Сайт кофейни</h3>
+        <p>Лендинг с меню, фотогалереей и формой бронирования столика.</p>
+        <a href="#" aria-label="Смотреть проект: сайт кофейни">Смотреть проект &rarr;</a>
+      </article>
+
+      <article aria-labelledby="project-travel">
+        <h3 id="project-travel">&#9992; Блог о путешествиях</h3>
+        <p>Многостраничный сайт с картой поездок и галереей фотографий.</p>
+        <a href="#" aria-label="Смотреть проект: блог о путешествиях">Смотреть проект &rarr;</a>
+      </article>
+
+      <article aria-labelledby="project-books">
+        <h3 id="project-books">&#128218; Список книг</h3>
+        <p>Интерактивный список прочитанного с поиском и фильтрами.</p>
+        <a href="#" aria-label="Смотреть проект: список книг">Смотреть проект &rarr;</a>
+      </article>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Связаться со мной</h2>
+
+      <!-- FORM SECTION -->
+      <form action="#" method="post">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Отправить</button>
+      </form>
+      <!-- END FORM SECTION -->
+    </section>
+  </main>
+  <!-- END MAIN SECTION -->
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <p>&copy; 2026 Тимур. Учебный проект на HTML + CSS.</p>
+  </footer>
+  <!-- END FOOTER SECTION -->
+
+  <script src="accessibility.js"></script>
+</body>
+</html>
